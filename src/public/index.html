@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Insurance Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --secondary: #50E3C2;
+            --bg-grad-1: #0f2027;
+            --bg-grad-2: #203a43;
+            --bg-grad-3: #2c5364;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main content */
+        main {
+            flex: 1;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Forms */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+        }
+
+        button.primary-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 1rem;
+        }
+
+        button.primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(80, 227, 194, 0.4);
+        }
+
+        /* Table */
+        .policies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .policy-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .policy-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .policy-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .policy-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .policy-price {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-top: 1rem;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-weight: 600;
+        }
+        
+        .alert.success { background: rgba(80, 227, 194, 0.2); border: 1px solid var(--secondary); color: var(--secondary); display: block; }
+        .alert.error { background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #e74c3c; display: block; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NextGen Insurance</div>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('policies')">Policies</button>
+            <button class="tab-btn" onclick="switchTab('buy')">Buy Policy</button>
+            <button class="tab-btn" onclick="switchTab('premium')">Pay Premium</button>
+            <button class="tab-btn" onclick="switchTab('claim')">File Claim</button>
+            <button class="tab-btn" onclick="switchTab('status')">Claim Status</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Policies View -->
+        <section id="policies" class="view-section active">
+            <h2>Available Insurance Plans</h2>
+            <div id="policies-container" class="policies-grid">
+                <!-- Fetch policies here -->
+                <p>Loading policies...</p>
+            </div>
+        </section>
+
+        <!-- Buy Policy View -->
+        <section id="buy" class="view-section">
+            <div class="glass-card">
+                <h2>Purchase Policy</h2>
+                <div id="buy-alert" class="alert"></div>
+                <div class="form-group">
+                    <label>Customer ID</label>
+                    <input type="number" id="buy-customer" placeholder="Enter your Customer ID">
+                </div>
+                <div class="form-group">
+                    <label>Policy ID</label>
+                    <input type="number" id="buy-policy" placeholder="Select Policy ID to purchase">
+                </div>
+                <button class="primary-btn" onclick="buyPolicy()">Complete Purchase</button>
+            </div>
+        </section>
+
+        <!-- Premium View -->
+        <section id="premium" class="view-section">
+            <div class="glass-card">
+                <h2>Pay Premium</h2>
+                <div id="premium-alert" class="alert"></div>
+                <div class="form-group">
+                    <label>Customer Policy ID</label>
+                    <input type="number" id="premium-cp" placeholder="Enter your holding ID">
+                </div>
+                <div class="form-group">
+                    <label>Premium Amount ($)</label>
+                    <input type="number" id="premium-amount" placeholder="0.00">
+                </div>
+                <button class="primary-btn" onclick="payPremium()">Submit Payment</button>
+            </div>
+        </section>
+
+        <!-- File Claim View -->
+        <section id="claim" class="view-section">
+            <div class="glass-card">
+                <h2>File a Claim</h2>
+                <div id="claim-alert" class="alert"></div>
+                <div class="form-group">
+                    <label>Customer Policy ID</label>
+                    <input type="number" id="claim-cp" placeholder="Enter your holding ID">
+                </div>
+                <div class="form-group">
+                    <label>Claim Amount ($)</label>
+                    <input type="number" id="claim-amount" placeholder="0.00">
+                </div>
+                <button class="primary-btn" onclick="fileClaim()">Submit Claim</button>
+            </div>
+        </section>
+
+        <!-- Claim Status View -->
+        <section id="status" class="view-section">
+            <div class="glass-card">
+                <h2>Check Claim Status</h2>
+                <div class="form-group">
+                    <label>Claim ID</label>
+                    <input type="number" id="status-id" placeholder="Enter your Claim ID">
+                </div>
+                <button class="primary-btn" onclick="checkStatus()">Check Status</button>
+                <div id="status-result" style="margin-top: 1.5rem; text-align: center; font-size: 1.25rem; font-weight: 600;"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:8080/api';
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabId === 'policies') {
+                loadPolicies();
+            }
+        }
+
+        function showAlert(id, msg, type) {
+            const el = document.getElementById(id);
+            el.className = 'alert ' + type;
+            el.innerText = msg;
+            setTimeout(() => { el.className = 'alert'; }, 5000);
+        }
+
+        async function loadPolicies() {
+            try {
+                const res = await fetch(`${API_URL}/policies`);
+                const policies = await res.json();
+                
+                const container = document.getElementById('policies-container');
+                container.innerHTML = '';
+                
+                policies.forEach(p => {
+                    const icon = p.type.toLowerCase().includes('health') ? '🏥' : 
+                                 p.type.toLowerCase().includes('auto') ? '🚗' : '🛡️';
+                    container.innerHTML += `
+                        <div class="policy-card">
+                            <div class="policy-icon">${icon}</div>
+                            <div class="policy-title">${p.name}</div>
+                            <div style="color: var(--text-muted)">Type: ${p.type} <br> ID: ${p.id}</div>
+                            <div class="policy-price">$${p.premiumAmount.toFixed(2)}/yr</div>
+                        </div>
+                    `;
+                });
+            } catch (err) {
+                document.getElementById('policies-container').innerHTML = '<p style="color:red;font-weight:bold;">Failed to load policies. Ensure the Java Web Server is running.</p>';
+            }
+        }
+
+        async function postData(endpoint, data, alertId) {
+            try {
+                const res = await fetch(`${API_URL}${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if(res.ok) showAlert(alertId, result.message || "Success", 'success');
+                else showAlert(alertId, result.error || "Failed", 'error');
+            } catch (e) {
+                showAlert(alertId, 'Network error. Is server running?', 'error');
+            }
+        }
+
+        function buyPolicy() {
+            postData('/buy', {
+                customerId: document.getElementById('buy-customer').value,
+                policyId: document.getElementById('buy-policy').value
+            }, 'buy-alert');
+        }
+
+        function payPremium() {
+            postData('/premium', {
+                customerPolicyId: document.getElementById('premium-cp').value,
+                amount: document.getElementById('premium-amount').value
+            }, 'premium-alert');
+        }
+
+        function fileClaim() {
+            postData('/claim', {
+                customerPolicyId: document.getElementById('claim-cp').value,
+                claimAmount: document.getElementById('claim-amount').value
+            }, 'claim-alert');
+        }
+
+        async function checkStatus() {
+            const id = document.getElementById('status-id').value;
+            if(!id) return showAlert('status-result', 'Please enter an ID', 'error');
+            try {
+                const res = await fetch(`${API_URL}/status?id=${id}`);
+                const data = await res.json();
+                const resultEl = document.getElementById('status-result');
+                resultEl.innerText = `Status: ${data.status.toUpperCase()}`;
+                resultEl.style.color = data.status.toLowerCase() === 'pending' ? 'orange' : 
+                                       data.status.toLowerCase() == 'approved' ? 'var(--secondary)' : 
+                                       data.status.toLowerCase() == 'not found' ? '#e74c3c' : 'var(--text-light)';
+            } catch (e) {
+                document.getElementById('status-result').innerText = "Error fetching status";
+            }
+        }
+
+        // Load initially
+        loadPolicies();
+    </script>
+</body>
+</html>
