@@ -50,6 +50,7 @@
             font-weight: 800;
             background: linear-gradient(to right, var(--primary), var(--secondary));
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -97,6 +98,12 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
         }
 
         /* Cards & Forms */
@@ -209,10 +216,226 @@
             margin-bottom: 1.5rem;
             display: none;
             font-weight: 600;
+            white-space: pre-line;
         }
         
         .alert.success { background: rgba(80, 227, 194, 0.2); border: 1px solid var(--secondary); color: var(--secondary); display: block; }
         .alert.error { background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #e74c3c; display: block; }
+
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: absolute;
+            top: 85px;
+            right: 2rem;
+            width: 300px;
+            background: rgba(15, 32, 39, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .profile-dropdown.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-15px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .dropdown-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        #dropdown-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.8rem;
+            border: 3px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .dropdown-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.2rem;
+        }
+
+        .dropdown-email {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        .dropdown-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+            cursor: pointer;
+            color: var(--secondary);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--glass-border);
+            margin: 0.6rem 0;
+        }
+
+        /* Settings List Style (Chrome-like) */
+        .settings-container {
+            display: flex;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 70vh;
+        }
+
+        .settings-sidebar {
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--glass-border);
+            height: fit-content;
+        }
+
+        .settings-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .settings-sidebar-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+        }
+
+        .settings-sidebar-item.active {
+            background: rgba(74, 144, 226, 0.15);
+            color: var(--primary);
+            border-color: rgba(74, 144, 226, 0.3);
+        }
+
+        .settings-content {
+            flex: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+        }
+
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        .settings-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .settings-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .settings-item-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .settings-item-icon {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        .settings-item-title {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        .settings-item-right {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Support for native details/summary */
+        .settings-item-details {
+            display: contents;
+        }
+        
+        summary.settings-item {
+            list-style: none; /* Hide default arrow */
+            display: flex;
+            outline: none;
+        }
+        
+        summary::-webkit-details-marker {
+            display: none; /* Hide Chrome arrow */
+        }
+
+        /* Full page transition */
+        .fade-out {
+            opacity: 0;
+            transform: scale(0.98);
+            transition: all 0.5s ease;
+        }
 
     </style>
 </head>
@@ -221,19 +444,96 @@
     <nav>
         <div class="logo">NextGen Insurance</div>
         <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('policies')">Policies</button>
-            <button class="tab-btn" onclick="switchTab('buy')">Buy Policy</button>
-            <button class="tab-btn" onclick="switchTab('premium')">Pay Premium</button>
-            <button class="tab-btn" onclick="switchTab('claim')">File Claim</button>
-            <button class="tab-btn" onclick="switchTab('status')">Claim Status</button>
+            <button class="tab-btn active" onclick="switchTab('home')">Home</button>
+            <button class="tab-btn auth-required" style="display: none;" onclick="switchTab('buy')">Buy Policy</button>
+            <button class="tab-btn auth-required" style="display: none;" onclick="switchTab('premium')">Pay Premium</button>
+            <button class="tab-btn auth-required" style="display: none;" onclick="switchTab('claim')">File Claim</button>
+            <button class="tab-btn auth-required" style="display: none;" onclick="switchTab('status')">Claim Status</button>
+            <button class="tab-btn admin-required" style="display: none; background: rgba(255,193,7,0.1); color: #ffc107;" onclick="switchTab('admin-dashboard')">👑 Admin Dashboard</button>
+        </div>
+        <div id="user-profile" style="display: none; align-items: center;">
+            <div id="user-avatar" onclick="toggleProfileMenu()" style="width: 42px; height: 42px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; cursor: pointer; border: 2px solid var(--glass-border); transition: transform 0.2s;">B</div>
+        </div>
+
+        <div id="profile-dropdown" class="profile-dropdown">
+            <div class="dropdown-header">
+                <div id="dropdown-avatar">B</div>
+                <div class="dropdown-name" id="display-name">User</div>
+                <div class="dropdown-email" id="display-email">user@example.com</div>
+            </div>
+            <div class="dropdown-items">
+                <div class="dropdown-item" onclick="switchTab('settings-view'); switchSettingsTab('passwords')">🔑 Passwords and autofill</div>
+                <div class="dropdown-item" onclick="switchTab('home')">🏠 Account Home</div>
+                <div class="dropdown-item" onclick="switchTab('settings-view'); switchSettingsTab('account')">⚙️ Settings</div>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-item" style="color: #ff6b6b;" onclick="logout()">🚪 Logout</div>
+            </div>
         </div>
     </nav>
 
     <main>
-        <!-- Policies View -->
-        <section id="policies" class="view-section active">
-            <h2>Available Insurance Plans</h2>
-            <div id="policies-container" class="policies-grid">
+        <div id="eligibility-banner" class="alert error" style="display: none; margin-bottom: 2rem; border-radius: 12px; text-align: center;">
+            ⚠️ <strong>Notice:</strong> You are not eligible to purchase new policies due to age/health criteria.
+        </div>
+        <!-- Default View (Home) -->
+        <section id="home" class="view-section active">
+            <!-- Auth Container (Visible when logged out) -->
+            <div id="auth-container" style="display: flex; gap: 2rem; justify-content: center; margin-bottom: 3rem; flex-wrap: wrap;">
+                <div class="glass-card" style="flex: 1; min-width: 300px; margin: 0;">
+                    <h2>Login</h2>
+                    <div id="login-alert" class="alert"></div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="login-user" placeholder="Enter your username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-pass" placeholder="Enter your password">
+                    </div>
+                    <button class="primary-btn" onclick="login()">Login</button>
+                </div>
+
+                <div class="glass-card" style="flex: 1; min-width: 300px; margin: 0;">
+                    <h2>Sign Up</h2>
+                    <div id="register-alert" class="alert"></div>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="reg-email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="reg-user" placeholder="Choose a username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-pass" placeholder="Create a password">
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>Age</label>
+                            <input type="number" id="reg-age" placeholder="Ex: 25">
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label>Pre-existing Disease (if any)</label>
+                            <input type="text" id="reg-disease" placeholder="Ex: Heart Attack, None">
+                        </div>
+                    </div>
+                    <button class="primary-btn" onclick="register()">Sign Up</button>
+                </div>
+            </div>
+
+            <h2 id="my-policies-heading" style="display: none;">My Active Policies</h2>
+            <div id="my-policies-container" class="policies-grid" style="display: none; margin-bottom: 3rem;">
+                <!-- Fetch my policies here -->
+                <p>Loading your policies...</p>
+            </div>
+
+            <h2 id="policies-heading" style="display: none;">Available Insurance Plans</h2>
+            <div id="policies-container" class="policies-grid" style="display: none;">
                 <!-- Fetch policies here -->
                 <p>Loading policies...</p>
             </div>
@@ -245,8 +545,9 @@
                 <h2>Purchase Policy</h2>
                 <div id="buy-alert" class="alert"></div>
                 <div class="form-group">
-                    <label>Customer ID</label>
-                    <input type="number" id="buy-customer" placeholder="Enter your Customer ID">
+                    <label>Customer ID (Auto-filled on Login)</label>
+                    <input type="number" id="buy-customer" placeholder="Login to see ID" readonly>
+                    <small style="color: var(--text-muted); font-size: 0.8rem;">This is your unique account ID. Registrations start from ID 3 since 2 default users exist.</small>
                 </div>
                 <div class="form-group">
                     <label>Policy ID</label>
@@ -263,13 +564,37 @@
                 <div id="premium-alert" class="alert"></div>
                 <div class="form-group">
                     <label>Customer Policy ID</label>
-                    <input type="number" id="premium-cp" placeholder="Enter your holding ID">
+                    <input type="number" id="premium-cp" placeholder="Enter your holding ID" oninput="fetchPremiumInfo()">
+                </div>
+                <div id="premium-quick-info" style="margin-bottom: 1.5rem; font-size: 0.85rem; padding: 0.8rem; background: rgba(74, 144, 226, 0.1); border: 1px dashed rgba(74, 144, 226, 0.3); border-radius: 8px; display: none;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span id="label-yearly" style="color: var(--text-muted);">Yearly: $0.00</span>
+                        <span id="label-monthly" style="color: var(--secondary); font-weight: bold;">Monthly Due: $0.00</span>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label>Premium Amount ($)</label>
                     <input type="number" id="premium-amount" placeholder="0.00">
                 </div>
                 <button class="primary-btn" onclick="payPremium()">Submit Payment</button>
+                <div id="premium-status-details" style="display: none; margin-top: 1.5rem; padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px solid var(--glass-border);">
+                    <h3 style="font-size: 1rem; margin-bottom: 1rem; color: var(--secondary);">Payment Progress</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Total Paid This Year:</span>
+                            <span id="stat-total-paid" style="font-weight: 600;">$0.00</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Expected So Far (Month <span id="stat-month">0</span>):</span>
+                            <span id="stat-expected" style="font-weight: 600;">$0.00</span>
+                        </div>
+                        <div style="border-top: 1px solid var(--glass-border); margin-top: 0.5rem; padding-top: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 800; font-size: 1.1rem;">Total Remaining:</span>
+                            <span id="stat-pending" style="font-weight: 800; font-size: 1.25rem; color: #fff;">$0.00</span>
+                        </div>
+                        <p id="stat-msg" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;"></p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -300,6 +625,151 @@
                 </div>
                 <button class="primary-btn" onclick="checkStatus()">Check Status</button>
                 <div id="status-result" style="margin-top: 1.5rem; text-align: center; font-size: 1.25rem; font-weight: 600;"></div>
+                <div id="approve-section" style="display: none; margin-top: 1rem; text-align: center;">
+                    <button class="primary-btn" style="background: var(--secondary); color: #000;" onclick="approveClaim()">Approve this Claim</button>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Admin Override (For Testing)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard View -->
+        <section id="admin-dashboard" class="view-section">
+            <h2 style="color: #ffc107;">Admin Management Dashboard</h2>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                <div class="glass-card" style="flex: 1; min-width: 300px; padding: 1.5rem;">
+                    <h3>All Pending Claims</h3>
+                    <div id="admin-claims-list" style="margin-top: 1rem;">
+                        <p>Loading claims...</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card" style="flex: 1; min-width: 300px; padding: 1.5rem;">
+                    <h3>Registered Customers</h3>
+                    <div id="admin-customers-list" style="margin-top: 1rem;">
+                        <p>Loading customers...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unified Settings View with Sidebar -->
+        <section id="settings-view" class="view-section">
+            <div class="settings-container">
+                <div class="settings-sidebar">
+                    <h3 style="padding: 0 1.2rem 1rem; color: var(--text-light); font-size: 1.1rem;">Settings</h3>
+                    <div class="settings-sidebar-item active" onclick="switchSettingsTab('account')">
+                        <span class="settings-item-icon">👤</span>
+                        <span>Account Details</span>
+                    </div>
+                    <div class="settings-sidebar-item" onclick="switchSettingsTab('passwords')">
+                        <span class="settings-item-icon">🔑</span>
+                        <span>Autofill & Passwords</span>
+                    </div>
+                    <div class="settings-sidebar-item" onclick="showAlert('settings-alert', 'Security settings are locked for this demo.', 'info')">
+                        <span class="settings-item-icon">🛡️</span>
+                        <span>Privacy & Security</span>
+                    </div>
+                    <div class="settings-sidebar-item" onclick="showAlert('settings-alert', 'Appearance settings coming soon!', 'info')">
+                        <span class="settings-item-icon">🎨</span>
+                        <span>Appearance</span>
+                    </div>
+                </div>
+
+                <div class="settings-content">
+                    <!-- Account Tab -->
+                    <div id="settings-account-panel" class="settings-panel">
+                        <h2 style="text-align: left; margin-bottom: 0.5rem;">Account Details</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">Manage your profile information and account type.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="settings-name" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="text" id="settings-email" readonly>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <div class="form-group" style="flex: 1;">
+                                    <label>Age</label>
+                                    <input type="text" id="settings-age" readonly>
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label>Health Status</label>
+                                    <input type="text" id="settings-disease" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Account Role</label>
+                                <input type="text" id="settings-role" readonly style="color: var(--secondary); font-weight: bold; border-color: var(--secondary);">
+                            </div>
+                            <div class="form-group">
+                                <label>Customer ID</label>
+                                <input type="text" id="settings-id" readonly>
+                            </div>
+                            <button class="primary-btn" onclick="showAlert('settings-alert', 'Profile editing is disabled in this demo.', 'success')">Edit Profile</button>
+                            <div id="settings-alert" class="alert"></div>
+                        </div>
+                    </div>
+
+                    <!-- Passwords Tab -->
+                    <div id="settings-passwords-panel" class="settings-panel" style="display: none;">
+                        <h2 style="text-align: left; margin-bottom: 0.5rem;">Autofill and passwords</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">NextGen Dashboard understands forms better and can autofill them faster for you.</p>
+                        
+                        <div class="settings-list">
+                            <details class="settings-item-details" open>
+                                <summary class="settings-item">
+                                    <div class="settings-item-left">
+                                        <span class="settings-item-icon">🔐</span>
+                                        <span class="settings-item-title">NextGen Password Manager</span>
+                                    </div>
+                                    <div class="settings-item-right">Manage saved passwords ↗</div>
+                                </summary>
+                                
+                                <div id="credentials-panel" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-bottom: 1px solid var(--glass-border);">
+                                    <div class="form-group">
+                                        <label>Saved Username</label>
+                                        <input type="text" id="pass-username-field" readonly style="background: rgba(255,255,255,0.02);">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Saved Password</label>
+                                        <div style="position: relative;">
+                                            <input type="password" id="current-pass-field" value="••••••••" readonly style="background: rgba(255,255,255,0.02);">
+                                            <button onclick="togglePassVisibility()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--secondary); cursor: pointer; font-size: 0.85rem; font-weight: 600;">Show</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <div class="settings-item" onclick="showAlert('settings-alert', 'Payment methods are managed by your banking provider.', 'info')">
+                                <div class="settings-item-left">
+                                    <span class="settings-item-icon">💳</span>
+                                    <span class="settings-item-title">Payment methods</span>
+                                </div>
+                                <div class="settings-item-right">❯</div>
+                            </div>
+
+                            <div class="settings-item" onclick="showAlert('settings-alert', 'Address Management is coming soon!', 'info')">
+                                <div class="settings-item-left">
+                                    <span class="settings-item-icon">📍</span>
+                                    <span class="settings-item-title">Addresses and more</span>
+                                </div>
+                                <div class="settings-item-right">❯</div>
+                            </div>
+
+                            <div class="settings-item" style="border-top: 1px solid var(--glass-border); cursor: default;">
+                                <div class="settings-item-left">
+                                    <span class="settings-item-icon">✨</span>
+                                    <span class="settings-item-title">Enhanced Security</span>
+                                </div>
+                                <div class="settings-item-right" style="color: var(--secondary); font-weight: 600;">Enabled</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -307,23 +777,77 @@
     <script>
         const API_URL = 'http://localhost:8080/api';
 
+        function switchSettingsTab(subTabId) {
+            // Update sidebar active state
+            document.querySelectorAll('.settings-sidebar-item').forEach(el => el.classList.remove('active'));
+            const index = subTabId === 'account' ? 0 : subTabId === 'passwords' ? 1 : -1;
+            if (index !== -1) {
+                document.querySelectorAll('.settings-sidebar-item')[index].classList.add('active');
+            }
+
+            // Update panel visibility
+            document.querySelectorAll('.settings-panel').forEach(el => el.style.display = 'none');
+            const targetId = `settings-${subTabId}-panel`;
+            const panel = document.getElementById(targetId);
+            if (panel) panel.style.display = 'block';
+
+            // Reset any alerts in settings
+            const alert = document.getElementById('settings-alert');
+            if (alert) alert.className = 'alert';
+        }
+
         function switchTab(tabId) {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
             
-            document.getElementById(tabId).classList.add('active');
-            event.target.classList.add('active');
+            const target = document.getElementById(tabId);
+            if (target) {
+                target.classList.add('active');
+            }
+            
+            if (event && event.target && event.target.classList.contains('tab-btn')) {
+                event.target.classList.add('active');
+            }
 
-            if (tabId === 'policies') {
+            // Close dropdown if it was used for switching
+            const dropdown = document.getElementById('profile-dropdown');
+            if (dropdown) dropdown.classList.remove('active');
+
+            // Force scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tabId === 'home') {
                 loadPolicies();
+                if (sessionStorage.getItem('customerId')) {
+                    loadMyPolicies();
+                }
+            } else if (tabId === 'admin-dashboard') {
+                loadAdminData();
             }
         }
 
         function showAlert(id, msg, type) {
             const el = document.getElementById(id);
+            if (!el) return;
+            
             el.className = 'alert ' + type;
             el.innerText = msg;
-            setTimeout(() => { el.className = 'alert'; }, 5000);
+            
+            // Add a shake effect for errors
+            if (type === 'error') {
+                el.style.animation = 'none';
+                el.offsetHeight; /* trigger reflow */
+                el.style.animation = 'shake 0.5s ease';
+            }
+            
+            // Scroll into view if not visible
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            setTimeout(() => { 
+                if (el.className.includes(type)) { // only hide if it hasn't changed
+                    el.className = 'alert'; 
+                }
+            }, 6000);
         }
 
         async function loadPolicies() {
@@ -334,6 +858,11 @@
                 const container = document.getElementById('policies-container');
                 container.innerHTML = '';
                 
+                if (policies.length === 0) {
+                    container.innerHTML = '<p style="color:var(--text-light); text-align: center; width: 100%;">No policies available at the moment. Please check the database.</p>';
+                    return;
+                }
+
                 policies.forEach(p => {
                     const icon = p.type.toLowerCase().includes('health') ? '🏥' : 
                                  p.type.toLowerCase().includes('auto') ? '🚗' : '🛡️';
@@ -343,11 +872,12 @@
                             <div class="policy-title">${p.name}</div>
                             <div style="color: var(--text-muted)">Type: ${p.type} <br> ID: ${p.id}</div>
                             <div class="policy-price">$${p.premiumAmount.toFixed(2)}/yr</div>
+                            <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--secondary); font-weight: 600;">Max Claim: $${p.maxClaimAmount.toLocaleString()}</div>
                         </div>
                     `;
                 });
             } catch (err) {
-                document.getElementById('policies-container').innerHTML = '<p style="color:red;font-weight:bold;">Failed to load policies. Ensure the Java Web Server is running.</p>';
+                document.getElementById('policies-container').innerHTML = '<p style="color:red;font-weight:bold; width: 100%; text-align: center;">Failed to load policies. Ensure the Java Web Server is running.</p>';
             }
         }
 
@@ -358,10 +888,29 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 });
-                const result = await res.json();
-                if(res.ok) showAlert(alertId, result.message || "Success", 'success');
-                else showAlert(alertId, result.error || "Failed", 'error');
+                
+                let result;
+                const contentType = res.headers.get("content-type");
+                if (contentType && contentType.indexOf("application/json") !== -1) {
+                    result = await res.json();
+                } else {
+                    result = { error: await res.text() };
+                }
+
+                if(res.ok) {
+                    showAlert(alertId, result.message || "Success", 'success');
+                    
+                    // Specific logic for Premium Payment Status
+                    if (endpoint === '/premium' && result.paymentStatus) {
+                        displayPremiumStatus(result.paymentStatus);
+                    }
+                } else {
+                    const errorMsg = result.error || result.message || "Operation failed";
+                    showAlert(alertId, errorMsg, 'error');
+                    console.error("API Error:", errorMsg);
+                }
             } catch (e) {
+                console.error("Network Error:", e);
                 showAlert(alertId, 'Network error. Is server running?', 'error');
             }
         }
@@ -394,13 +943,375 @@
                 const res = await fetch(`${API_URL}/status?id=${id}`);
                 const data = await res.json();
                 const resultEl = document.getElementById('status-result');
-                resultEl.innerText = `Status: ${data.status.toUpperCase()}`;
-                resultEl.style.color = data.status.toLowerCase() === 'pending' ? 'orange' : 
-                                       data.status.toLowerCase() == 'approved' ? 'var(--secondary)' : 
-                                       data.status.toLowerCase() == 'not found' ? '#e74c3c' : 'var(--text-light)';
+                const approveEl = document.getElementById('approve-section');
+                const userRole = sessionStorage.getItem('userRole') || 'USER';
+                
+                let displayStatus = data.status.toUpperCase();
+                // Admin-only approved status visibility
+                if (data.status.toLowerCase() === 'approved' && userRole !== 'ADMIN') {
+                    displayStatus = 'PENDING';
+                }
+
+                resultEl.innerText = `Status: ${displayStatus}`;
+                const colorMap = {
+                    'pending': 'orange',
+                    'approved': 'var(--secondary)',
+                    'not found': '#e74c3c'
+                };
+                resultEl.style.color = colorMap[displayStatus.toLowerCase()] || 'var(--text-light)';
+                
+                // Show approve button ONLY if user is ADMIN and status is PENDING
+                if (data.status.toLowerCase() === 'pending' && userRole === 'ADMIN') {
+                    approveEl.style.display = 'block';
+                } else {
+                    approveEl.style.display = 'none';
+                }
             } catch (e) {
                 document.getElementById('status-result').innerText = "Error fetching status";
             }
+        }
+
+        async function approveClaim() {
+            const id = document.getElementById('status-id').value;
+            await postData('/approve-claim', { claimId: id }, 'status-result');
+            setTimeout(checkStatus, 1500); // Refresh status
+        }
+
+        function updateAuthState(isLoggedIn, role = 'USER') {
+            if (isLoggedIn) {
+                document.getElementById('auth-container').style.display = 'none';
+                document.getElementById('policies-heading').style.display = 'block';
+                document.getElementById('policies-container').style.display = 'grid';
+                document.getElementById('my-policies-heading').style.display = 'block';
+                document.getElementById('my-policies-container').style.display = 'grid';
+                document.querySelectorAll('.auth-required').forEach(el => el.style.display = 'inline-block');
+                
+                if (role === 'ADMIN') {
+                    document.querySelectorAll('.admin-required').forEach(el => el.style.display = 'inline-block');
+                } else {
+                    document.querySelectorAll('.admin-required').forEach(el => el.style.display = 'none');
+                }
+                
+                // Load My Policies
+                loadMyPolicies();
+                
+                // Update Profile UI
+                document.getElementById('user-profile').style.display = 'flex';
+                const name = sessionStorage.getItem('userName') || 'User';
+                const email = sessionStorage.getItem('userEmail') || '';
+                
+                const initials = name.charAt(0).toUpperCase();
+                document.getElementById('user-avatar').innerText = initials;
+                document.getElementById('dropdown-avatar').innerText = initials;
+                document.getElementById('display-name').innerText = name;
+                document.getElementById('display-email').innerText = email;
+
+                // Sync with Settings View
+                if(document.getElementById('settings-name')) {
+                    document.getElementById('settings-name').value = name;
+                    document.getElementById('settings-email').value = email;
+                    document.getElementById('settings-role').value = role;
+                    document.getElementById('settings-id').value = sessionStorage.getItem('customerId');
+                    document.getElementById('settings-age').value = sessionStorage.getItem('userAge') || 'N/A';
+                    document.getElementById('settings-disease').value = sessionStorage.getItem('userDisease') || 'None';
+                    document.getElementById('current-pass-field').value = sessionStorage.getItem('userPass') || '••••••••';
+                    document.getElementById('pass-username-field').value = sessionStorage.getItem('usernameToken') || '';
+                }
+
+                // Eligibility Check
+                const isEligible = sessionStorage.getItem('isEligible') === 'true';
+                const buyTab = document.querySelector('button[onclick="switchTab(\'buy\')"]');
+                const eligibilityBanner = document.getElementById('eligibility-banner');
+
+                if (!isEligible && role !== 'ADMIN') {
+                    if (buyTab) buyTab.style.display = 'none';
+                    if (eligibilityBanner) eligibilityBanner.style.display = 'block';
+                } else {
+                    if (buyTab) buyTab.style.display = 'inline-block';
+                    if (eligibilityBanner) eligibilityBanner.style.display = 'none';
+                }
+            } else {
+                document.getElementById('auth-container').style.display = 'flex';
+                document.getElementById('policies-heading').style.display = 'none';
+                document.getElementById('policies-container').style.display = 'none';
+                document.getElementById('user-profile').style.display = 'none';
+                document.querySelectorAll('.auth-required').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.admin-required').forEach(el => el.style.display = 'none');
+            }
+        }
+
+        async function loadAdminData() {
+            const claimsList = document.getElementById('admin-claims-list');
+            const custsList = document.getElementById('admin-customers-list');
+            
+            try {
+                // Load Claims
+                const cRes = await fetch(`${API_URL}/admin/claims`);
+                const claims = await cRes.json();
+                claimsList.innerHTML = claims.length ? '' : '<p>No claims found.</p>';
+                claims.forEach(c => {
+                    const isPending = c.status === 'PENDING';
+                    claimsList.innerHTML += `
+                        <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem; border-left: 4px solid ${isPending ? 'orange' : 'var(--secondary)'}">
+                            <strong>Claim #${c.id}</strong> - ${c.customerName}<br>
+                            Amount: $${c.amount} | Status: ${c.status}<br>
+                            ${isPending ? `<button class="primary-btn" style="padding: 0.3rem 0.6rem; font-size: 0.8rem; margin-top: 0.5rem; background: var(--secondary); color: #000;" onclick="adminApprove(${c.id})">Approve</button>` : ''}
+                        </div>
+                    `;
+                });
+
+                // Load Customers
+                const uRes = await fetch(`${API_URL}/admin/customers`);
+                const users = await uRes.json();
+                custsList.innerHTML = users.length ? '' : '<p>No customers found.</p>';
+                users.forEach(u => {
+                    custsList.innerHTML += `
+                        <div style="background: rgba(255,255,255,0.05); padding: 0.8rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                            <strong>${u.name}</strong> (@${u.username})<br>
+                            <small>${u.email}</small> | <span style="color: ${u.role==='ADMIN'?'#ffc107':'var(--text-muted)'}">${u.role}</span>
+                        </div>
+                    `;
+                });
+            } catch (err) {
+                claimsList.innerText = "Error loading admin data.";
+            }
+        }
+
+        async function adminApprove(id) {
+            await postData('/approve-claim', { claimId: id }, 'admin-claims-list');
+            setTimeout(loadAdminData, 1000);
+        }
+
+        function logout() {
+            // Premium fade out effect
+            document.body.classList.add('fade-out');
+            
+            setTimeout(() => {
+                sessionStorage.clear();
+                // We'll use location.reload to ensure ALL states (including those not in sessionStorage) are reset
+                window.location.reload();
+            }, 600);
+        }
+
+        function toggleProfileMenu() {
+            document.getElementById('profile-dropdown').classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('#user-avatar')) {
+                const dropdown = document.getElementById('profile-dropdown');
+                if (dropdown && dropdown.classList.contains('active')) {
+                    dropdown.classList.remove('active');
+                }
+            }
+        }
+
+        function togglePassVisibility() {
+            const field = document.getElementById('current-pass-field');
+            const btn = event.target;
+            if (field.type === 'password') {
+                field.type = 'text';
+                btn.innerText = 'Hide';
+            } else {
+                field.type = 'password';
+                btn.innerText = 'Show';
+            }
+        }
+
+        async function login() {
+            try {
+                const res = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('login-user').value,
+                        password: document.getElementById('login-pass').value
+                    })
+                });
+                const result = await res.json();
+                if(res.ok && result.status === 'success') {
+                    showAlert('login-alert', 'Login successful!', 'success');
+                    sessionStorage.setItem('customerId', result.customerId);
+                    sessionStorage.setItem('userRole', result.role);
+                    sessionStorage.setItem('userName', result.name);
+                    sessionStorage.setItem('userEmail', result.email);
+                    sessionStorage.setItem('userPass', result.password);
+                    sessionStorage.setItem('userAge', result.age);
+                    sessionStorage.setItem('userDisease', result.disease);
+                    sessionStorage.setItem('usernameToken', result.username);
+                    sessionStorage.setItem('isEligible', result.isEligible);
+                    document.getElementById('buy-customer').value = result.customerId;
+                    updateAuthState(true, result.role);
+                    setTimeout(() => switchTab('home'), 1500);
+                } else {
+                    showAlert('login-alert', result.message || 'Invalid credentials', 'error');
+                }
+            } catch (e) {
+                showAlert('login-alert', 'Network error. Is server running?', 'error');
+            }
+        }
+
+        async function register() {
+            try {
+                const res = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('reg-name').value,
+                        email: document.getElementById('reg-email').value,
+                        username: document.getElementById('reg-user').value,
+                        password: document.getElementById('reg-pass').value,
+                        age: document.getElementById('reg-age').value || 0,
+                        disease: document.getElementById('reg-disease').value || 'None'
+                    })
+                });
+                const result = await res.json();
+                if(res.ok && result.status === 'success') {
+                    const msg = `Registered successfully!\nEmail: ${result.email}\nUsername: ${result.username}\nPassword: ${result.password}`;
+                    showAlert('register-alert', msg, 'success');
+                    // Registration success stays on home page implicitly so they can login.
+                    setTimeout(() => { document.getElementById('reg-pass').value = ''; document.getElementById('reg-user').value = ''; }, 5000);
+                } else {
+                    showAlert('register-alert', result.message || 'Registration failed.', 'error');
+                }
+            } catch (e) {
+                showAlert('register-alert', 'Network error. Is server running?', 'error');
+            }
+        }
+
+        async function fetchPremiumInfo() {
+            const cpId = document.getElementById('premium-cp').value;
+            const infoPanel = document.getElementById('premium-quick-info');
+            const amountInput = document.getElementById('premium-amount');
+            
+            if (!cpId || cpId.length < 1) {
+                infoPanel.style.display = 'none';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/premium-status?cpId=${cpId}`);
+                if (res.ok) {
+                    const status = await res.json();
+                    infoPanel.style.display = 'block';
+                    document.getElementById('label-yearly').innerText = `Yearly: $${status.yearlyAmount.toFixed(2)}`;
+                    document.getElementById('label-monthly').innerText = `Monthly Due: $${status.nextMonthlyAmount.toFixed(2)}`;
+                    
+                    // Auto-fill suggested amount if empty
+                    if (!amountInput.value) {
+                        amountInput.placeholder = status.nextMonthlyAmount.toFixed(2);
+                    }
+                } else {
+                    infoPanel.style.display = 'none';
+                }
+            } catch (e) {
+                infoPanel.style.display = 'none';
+            }
+        }
+
+        async function loadMyPolicies() {
+            const custId = sessionStorage.getItem('customerId');
+            if(!custId) return;
+
+            try {
+                const res = await fetch(`${API_URL}/my-policies?custId=${custId}`);
+                const policies = await res.json();
+                const container = document.getElementById('my-policies-container');
+                container.innerHTML = '';
+
+                if (policies.length === 0) {
+                    container.innerHTML = '<p style="color:var(--text-muted); text-align: center; width: 100%; grid-column: 1/-1;">You haven\'t purchased any policies yet.</p>';
+                    return;
+                }
+
+                for (const p of policies) {
+                    // Fetch premium status for each policy
+                    const sRes = await fetch(`${API_URL}/premium-status?cpId=${p.cpId}`);
+                    const status = await sRes.json();
+
+                    const icon = p.type.toLowerCase().includes('health') ? '🏥' : 
+                                 p.type.toLowerCase().includes('auto') ? '🚗' : '🛡️';
+                    
+                    const pendingColor = status.pendingAmount > 0 ? '#ff6b6b' : 'var(--secondary)';
+                    
+                    let statusLabel = "";
+                    if (status.hasExcess) {
+                        statusLabel = `<div style="color: #ffc107; font-size: 0.75rem; font-weight: bold; margin-bottom: 0.5rem;">⭐ PAID IN EXCESS</div>`;
+                    }
+
+                    container.innerHTML += `
+                        <div class="policy-card" style="border-top: 4px solid var(--primary);">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div class="policy-icon">${icon}</div>
+                                <div style="background: rgba(74, 144, 226, 0.2); color: var(--primary); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: bold;">Holding ID: ${p.cpId}</div>
+                            </div>
+                            ${statusLabel}
+                            <div class="policy-title">${p.name}</div>
+                            <div style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">${p.type}</div>
+                            
+                            <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem; font-size: 0.8rem;">
+                                    <span>Paid:</span>
+                                    <span style="font-weight: 600; color: var(--secondary);">$${status.totalPaid.toFixed(2)}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem; font-size: 0.8rem;">
+                                    <span>Target Monthly:</span>
+                                    <span style="font-weight: 600; color: var(--text-light);">$${status.nextMonthlyAmount.toFixed(2)}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                                    <span>Total Remaining:</span>
+                                    <span style="font-weight: 600; color: #fff;">$${status.remainingBalance.toFixed(2)}</span>
+                                </div>
+                                <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-top: 0.8rem; overflow: hidden;">
+                                    <div style="width: ${Math.min(100, (status.totalPaid / status.yearlyAmount) * 100)}%; height: 100%; background: var(--primary);"></div>
+                                </div>
+                            </div>
+                            
+                            <button class="tab-btn" style="width: 100%; background: rgba(255,255,255,0.05); font-size: 0.85rem;" onclick="document.getElementById('premium-cp').value=${p.cpId}; switchTab('premium'); window.scrollTo(0,0);">Pay Premium</button>
+                        </div>
+                    `;
+                }
+            } catch (err) {
+                console.error("Error loading my policies:", err);
+            }
+        }
+
+        function displayPremiumStatus(status) {
+            const panel = document.getElementById('premium-status-details');
+            panel.style.display = 'block';
+            
+            document.getElementById('stat-total-paid').innerText = `$${status.totalPaid.toFixed(2)}`;
+            document.getElementById('stat-month').innerText = status.monthsElapsed;
+            document.getElementById('stat-expected').innerText = `$${status.expectedSoFar.toFixed(2)}`;
+            
+            const pendingEl = document.getElementById('stat-pending');
+            pendingEl.innerText = `$${status.remainingBalance.toFixed(2)}`;
+            
+            const msgEl = document.getElementById('stat-msg');
+            if (status.hasExcess) {
+                pendingEl.style.color = '#ffc107';
+                msgEl.innerText = `⭐ You have paid excess! Total overpaid: $${(status.totalPaid - status.yearlyAmount).toFixed(2)}`;
+                msgEl.style.color = '#ffc107';
+            } else if (status.pendingAmount > 0) {
+                pendingEl.style.color = '#ff6b6b';
+                msgEl.innerText = `⚠️ You are behind schedule. Please pay $${status.pendingAmount.toFixed(2)} to clear your dues for this month.`;
+                msgEl.style.color = '#ff6b6b';
+            } else {
+                pendingEl.style.color = 'var(--secondary)';
+                msgEl.innerText = `✅ You are on track! Based on your current balance, your target monthly payment for the next ${status.remainingMonths} months is $${status.nextMonthlyAmount.toFixed(2)}.`;
+                msgEl.style.color = 'var(--secondary)';
+            }
+        }
+
+        // Check if already logged in on page load
+        if (sessionStorage.getItem('customerId')) {
+            document.getElementById('buy-customer').value = sessionStorage.getItem('customerId');
+            updateAuthState(true, sessionStorage.getItem('userRole') || 'USER');
+        } else {
+            updateAuthState(false);
+            document.getElementById('my-policies-heading').style.display = 'none';
+            document.getElementById('my-policies-container').style.display = 'none';
         }
 
         // Load initially
